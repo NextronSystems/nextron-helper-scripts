@@ -99,15 +99,20 @@ THOR 11 does not use `/etc/thunderstorm/thunderstorm.yml`. The flags of Thunders
 
 The installer installs the updater as `/usr/local/sbin/thunderstorm-update`.
 
-To update the signatures, enter:
+With THOR 11, Thunderstorm updates the signatures automatically at intervals of 24 hours (flag `--signature-update-interval`). Thus, use the updater only for these tasks:
+
+- Upgrade THOR and Thunderstorm.
+- Update the signatures immediately.
+
+To update only the signatures immediately, enter:
 
 ```bash
 sudo thunderstorm-update
 ```
 
-Thunderstorm restarts THOR to load the new signatures. The service and the queue stay available. Thunderstorm also updates the signatures at intervals of 24 hours.
+The updater downloads the new signatures and does not change THOR. Thunderstorm then restarts THOR to load the new signatures. The service and the queue stay available.
 
-To upgrade THOR and the signatures, enter:
+To upgrade THOR, Thunderstorm, and the signatures, enter:
 
 ```bash
 sudo thunderstorm-update full
@@ -124,4 +129,4 @@ sudo wget -O /usr/local/sbin/thunderstorm-update https://raw.githubusercontent.c
 sudo chmod +x /usr/local/sbin/thunderstorm-update
 ```
 
-If `/opt/nextron/thunderstorm` contains THOR 11, start the THOR 11 installer. It replaces the THOR 10.7 service. Then examine `/opt/nextron/thunderstorm/config/thor.yml` for THOR 10 settings. For more information, refer to the chapter "Upgrading to THOR 11" in the THOR manual.
+If `/opt/nextron/thunderstorm` contains THOR 11, start the THOR 11 installer. It replaces the THOR 10.7 service. Then examine `/opt/nextron/thunderstorm/config/thor.yml` for THOR 10 settings. For more information, refer to [Upgrading to THOR 11](https://thor-manual.nextron-systems.com/en/v11/core/upgrade-to-thor11.html) in the THOR manual.
