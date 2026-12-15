@@ -1,0 +1,20 @@
+name: ShellCheck
+
+on:
+  push:
+    paths:
+      - 'thunderstorm/*.sh'
+      - '.github/workflows/shellcheck.yml'
+  pull_request:
+    paths:
+      - 'thunderstorm/*.sh'
+      - '.github/workflows/shellcheck.yml'
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ShellCheck is preinstalled on the GitHub runners. The THOR 10.7 scripts in thunderstorm/thor10 are not checked.
+      - run: shellcheck --version
+      - run: shellcheck -o all thunderstorm/thunderstorm-installer.sh thunderstorm/thunderstorm-update.sh
